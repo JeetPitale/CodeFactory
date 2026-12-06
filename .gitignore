@@ -8,5 +8,6 @@ tasks/
 
 # OS & editor artifacts
 .DS_Store
+.vscode/
 node_modules/
 *.tmp

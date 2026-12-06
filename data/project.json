@@ -1,7 +1,7 @@
 {
   "is_placeholder": false,
   "team": {
-    "name": "PLACEHOLDER — Code Crafter",
+    "name": "Code Crafter",
     "track": "Innodata AI Hackathon – Track 1: Coding Task Factory",
     "members": [
       {
@@ -15,10 +15,14 @@
       {
         "name": "PLACEHOLDER — Member 3",
         "role": "Test Generation & Mutation Analysis"
+      },
+      {
+        "name": "PLACEHOLDER — Member 4",
+        "role": "Strategic Planner"
       }
     ],
-    "license": "PLACEHOLDER — Match chosen repository license (e.g., BSD-3-Clause / MIT)",
-    "submission_repo_url": "PLACEHOLDER — https://github.com/your-org/track1-coding-task-factory"
+    "license": "Match chosen repository license (e.g., BSD-3-Clause / MIT)",
+    "submission_repo_url": "https://github.com/JeetPitale/CodeFactory"
   },
   "target_repo": {
     "name": "PLACEHOLDER — [REPO NAME]",

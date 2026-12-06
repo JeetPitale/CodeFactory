@@ -4,7 +4,7 @@
  * Configure the demo video here (optional single JS constant).
  * Leave empty ('') to use project.demo_video_url or show the placeholder panel.
  */
-const DEMO_VIDEO_URL = '';
+const DEMO_VIDEO_URL = 'assets/demo.mp4';
 
 const ALLOWED_REPO_PRESETS = {
   'pallets/click': {

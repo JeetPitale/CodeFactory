@@ -1,0 +1,84 @@
+1
+00:00:00,150 --> 00:00:06,773
+Welcome to our Track 1: Coding Task Factory submission
+for the Innodata AI Hackathon, built by Team Code Crafter.
+
+2
+00:00:06,833 --> 00:00:12,629
+This web application runs both as a live local workbench
+and as a zero-build static judge showcase.
+
+3
+00:00:13,039 --> 00:00:21,194
+At the top, the Hero section displays our chosen repository,
+the three allowed Track 1 targets, and the pinned 40-char base_commit.
+
+4
+00:00:21,254 --> 00:00:29,471
+Using Configure Project & Repo, we can inspect any local Git clone
+or clone an allowed repo directly and read its exact HEAD commit.
+
+5
+00:00:29,881 --> 00:00:34,446
+Headline metrics stay strictly marked as "pending"
+until real Harbor and mutation runs complete.
+
+6
+00:00:34,506 --> 00:00:40,370
+Below, our 10-stage pipeline walks from clean Repo ingest
+and Commit pinning through Feature proposal and Variation checks.
+
+7
+00:00:40,430 --> 00:00:45,525
+It continues through Reference patches, Docker builds,
+and Harbor 0.25.x nop/oracle validation & packaging.
+
+8
+00:00:45,935 --> 00:00:52,857
+In the Task Variant Gallery, all 5 variants load from JSON
+with live status filtering and real-time search.
+
+9
+00:00:52,917 --> 00:00:59,253
+Opening any card displays its instruction.md spec,
+package file tree, and task.toml configuration.
+
+10
+00:00:59,313 --> 00:01:06,953
+Switching to Edit, Export & Run lets us edit tasks, export
+Harbor packages to disk, and run nop or oracle evaluations.
+
+11
+00:01:07,363 --> 00:01:14,239
+Under Validation, Harbor requires a nop reward of 0.0
+and an oracle reward of 1.0 with zero regressions.
+
+12
+00:01:14,299 --> 00:01:22,309
+Running the Data Validator checks every task gate live,
+while Env & Validator probes the host toolchain and manages logs.
+
+13
+00:01:22,719 --> 00:01:28,830
+We also track mutation testing kill rates and transparently
+tag any manual fixes with an explicit MANUAL badge.
+
+14
+00:01:28,890 --> 00:01:35,280
+Under Technical Explanation, we document design decisions,
+variation strategies, and all declared models and agents.
+
+15
+00:01:35,690 --> 00:01:43,233
+The Reproduce section provides copyable Harbor CLI commands,
+and an optional scrypt Passcode Lock protects local edits.
+
+16
+00:01:43,643 --> 00:01:49,945
+Finally, our floating Site Tour hover tab explains every element
+on hover and launches a 9-step guided spotlight walkthrough.
+
+17
+00:01:50,005 --> 00:01:56,358
+Toggle Inspect on Hover to see live tooltips over buttons and cards.
+Deploys directly to GitHub Pages. Thank you for watching!
