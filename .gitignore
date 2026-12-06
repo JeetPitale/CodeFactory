@@ -1,0 +1,12 @@
+# Runtime secrets and local auth
+data/.auth.json
+.env
+
+# Cloned target repositories and generated Harbor runtime outputs
+repos/
+tasks/
+
+# OS & editor artifacts
+.DS_Store
+node_modules/
+*.tmp

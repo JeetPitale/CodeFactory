@@ -1,0 +1,203 @@
+{
+  "is_placeholder": false,
+  "team": {
+    "name": "PLACEHOLDER — Code Crafter",
+    "track": "Innodata AI Hackathon – Track 1: Coding Task Factory",
+    "members": [
+      {
+        "name": "PLACEHOLDER — Member 1",
+        "role": "Pipeline Architecture & Feature Synthesis"
+      },
+      {
+        "name": "PLACEHOLDER — Member 2",
+        "role": "Harbor Packaging, Docker & Validation"
+      },
+      {
+        "name": "PLACEHOLDER — Member 3",
+        "role": "Test Generation & Mutation Analysis"
+      }
+    ],
+    "license": "PLACEHOLDER — Match chosen repository license (e.g., BSD-3-Clause / MIT)",
+    "submission_repo_url": "PLACEHOLDER — https://github.com/your-org/track1-coding-task-factory"
+  },
+  "target_repo": {
+    "name": "PLACEHOLDER — [REPO NAME]",
+    "url": "PLACEHOLDER — https://github.com/pallets/click",
+    "language": "PLACEHOLDER — Python | TypeScript | C++",
+    "test_runner": "PLACEHOLDER — pytest | vitest (pnpm) | CMake / ctest",
+    "base_commit": "PLACEHOLDER_40_CHAR_HASH",
+    "allowed_repos": [
+      {
+        "name": "pallets/click",
+        "language": "Python",
+        "test_runner": "pytest"
+      },
+      {
+        "name": "colinhacks/zod",
+        "language": "TypeScript",
+        "test_runner": "vitest, pnpm"
+      },
+      {
+        "name": "open-source-parsers/jsoncpp",
+        "language": "C++",
+        "test_runner": "CMake / ctest"
+      }
+    ]
+  },
+  "metrics": {
+    "tasks_generated": "pending",
+    "tasks_validated": "pending",
+    "mutation_kill_rate": "pending",
+    "headline_note": "5 placeholder task slots ready; measured metrics stay 'pending' until Harbor 0.25.x validation runs complete."
+  },
+  "pipeline_steps": [
+    {
+      "step": 1,
+      "name": "Repo ingest",
+      "description": "Read a clean local clone of the selected public repository without modifying upstream files or history.",
+      "tool_or_model": "PLACEHOLDER — git CLI / local workspace reader"
+    },
+    {
+      "step": 2,
+      "name": "Commit pinning",
+      "description": "Pin the exact 40-character base_commit hash and record repository metadata and license for reproducibility.",
+      "tool_or_model": "PLACEHOLDER — git rev-parse / metadata extractor"
+    },
+    {
+      "step": 3,
+      "name": "Feature proposal",
+      "description": "Analyze architecture and existing test suites to propose realistic feature-development tasks (never bug fixes).",
+      "tool_or_model": "PLACEHOLDER — Declare LLM / coding agent"
+    },
+    {
+      "step": 4,
+      "name": "Variation check",
+      "description": "Screen candidate proposals for non-overlapping subsystems, API contracts, and distinct test surfaces across all 5 variants.",
+      "tool_or_model": "PLACEHOLDER — Similarity check + LLM reviewer"
+    },
+    {
+      "step": 5,
+      "name": "Instruction writing",
+      "description": "Draft unambiguous, self-contained instruction.md specifications describing desired behaviour and constraints.",
+      "tool_or_model": "PLACEHOLDER — Declare LLM / instruction generator"
+    },
+    {
+      "step": 6,
+      "name": "Reference patch",
+      "description": "Generate and verify the oracle reference solution patch against the pinned base commit.",
+      "tool_or_model": "PLACEHOLDER — Declare coding agent / git diff"
+    },
+    {
+      "step": 7,
+      "name": "Test generation",
+      "description": "Produce isolated fail_to_pass.json feature tests and pass_to_pass.json regression tests plus runner scripts.",
+      "tool_or_model": "PLACEHOLDER — Declare coding agent / native test runner"
+    },
+    {
+      "step": 8,
+      "name": "Docker build",
+      "description": "Build the task environment/Dockerfile pinned to base_commit with all offline build and test dependencies.",
+      "tool_or_model": "Docker Engine / environment builder"
+    },
+    {
+      "step": 9,
+      "name": "nop/oracle validation",
+      "description": "Execute Harbor 0.25.x validation matrix: nop agent must score 0.0 and oracle agent must score 1.0.",
+      "tool_or_model": "harbor==0.25.* (nop & oracle)"
+    },
+    {
+      "step": 10,
+      "name": "Packaging",
+      "description": "Assemble compliant Harbor 0.25.x task directories with task.toml, solution/, tests/, environment/, and evidence logs.",
+      "tool_or_model": "PLACEHOLDER — Packager + schema check script"
+    }
+  ],
+  "validation_summary": {
+    "harbor_version": "0.25.x",
+    "reward_rules": [
+      "Any regression failure in pass_to_pass → reward 0.0",
+      "All fail_to_pass feature tests pass (and zero regressions) → reward 1.0",
+      "Partial feature pass with zero regressions → share of passing fail_to_pass tests",
+      "null → environmental or container crash (must be diagnosed before acceptance)"
+    ]
+  },
+  "mutation_testing": {
+    "status": "pending",
+    "mutants_total": "pending",
+    "mutants_caught": "pending",
+    "kill_rate": "pending",
+    "notes": "PLACEHOLDER — Deliberately introduce broken implementations (e.g., inverted boundary checks, omitted edge-case handling, wrong return formats) into each oracle patch to verify test-suite sensitivity."
+  },
+  "manual_fixes": [
+    {
+      "id": "MANUAL-01",
+      "task_id": "task-01",
+      "label": "MANUAL",
+      "failure_case": "PLACEHOLDER — No failures recorded yet (awaiting initial Harbor nop/oracle run).",
+      "fix_applied": "PLACEHOLDER — Document any manual Dockerfile, test-harness, or instruction edits here and mark them clearly as MANUAL.",
+      "status": "pending"
+    }
+  ],
+  "technical_explanation": {
+    "design_decisions": [
+      "PLACEHOLDER — Harbor 0.25.x package layout: every generated task is emitted as an isolated container-ready package (instruction.md, task.toml, environment/Dockerfile, solution/, tests/) with zero mutations to the source clone.",
+      "PLACEHOLDER — Strict feature-vs-regression split: pass_to_pass.json anchors existing upstream tests while fail_to_pass.json targets only the newly specified feature contract.",
+      "PLACEHOLDER — Deterministic commit pinning: all tasks reference a single verified 40-character base_commit hash for apples-to-apples comparison across variants."
+    ],
+    "assumptions": [
+      "PLACEHOLDER — Evaluations run inside Docker with network disabled during test execution once the base image is built.",
+      "PLACEHOLDER — Generated tasks introduce new backwards-compatible capabilities or flags rather than fixing pre-existing bugs."
+    ],
+    "reused_components": [
+      "Harbor 0.25.x CLI runner and reward evaluation semantics",
+      "Upstream repository build configuration and native test runner"
+    ],
+    "models_and_agents": [
+      {
+        "component": "Feature proposal & variation planner",
+        "model_or_agent": "PLACEHOLDER — Declare exact model / agent name and version",
+        "role": "Explores the pinned repository and proposes 5 orthogonal feature specifications."
+      },
+      {
+        "component": "Instruction & oracle patch author",
+        "model_or_agent": "PLACEHOLDER — Declare exact model / agent name and version",
+        "role": "Writes instruction.md and produces the reference solution patch."
+      },
+      {
+        "component": "Test suite & mutant generator",
+        "model_or_agent": "PLACEHOLDER — Declare exact model / agent name and version",
+        "role": "Generates fail_to_pass / pass_to_pass tests and evaluates mutation kill rate."
+      }
+    ],
+    "variation_strategy": "PLACEHOLDER — Describe how the 5 task variants cover distinct functional dimensions (e.g., CLI option parsing vs. context lifecycle vs. serialization/formatting vs. error reporting vs. composable extensions) so no two tasks share the same implementation surface or test assertions."
+  },
+  "reproduce": {
+    "requirements": [
+      "Python 3.10+ with Harbor 0.25.x (`pip install \"harbor==0.25.*\"`)",
+      "Docker Engine running locally with sufficient disk space for task images",
+      "Local clone of the chosen allowed repository checked out at the pinned 40-character base_commit"
+    ],
+    "commands": [
+      {
+        "label": "1. Install Harbor 0.25.x",
+        "command": "pip install \"harbor==0.25.*\""
+      },
+      {
+        "label": "2. Verify Docker is running",
+        "command": "docker info"
+      },
+      {
+        "label": "3. Run the Coding Task Factory pipeline",
+        "command": "PLACEHOLDER — python3 -m task_factory --repo ./repos/<repo> --commit <40_CHAR_HASH> --out ./tasks --variants 5"
+      },
+      {
+        "label": "4. Run nop validation (expected reward: 0.0)",
+        "command": "harbor run -p ./tasks/task-01 -a nop -k 1"
+      },
+      {
+        "label": "5. Run oracle validation (expected reward: 1.0)",
+        "command": "harbor run -p ./tasks/task-01 -a oracle -k 1"
+      }
+    ]
+  }
+}

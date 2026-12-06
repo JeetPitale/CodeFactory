@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="app-mode" content="static">
+  <title>Innodata AI Hackathon – Track 1: Coding Task Factory</title>
+  <meta name="description" content="Project package, pipeline, Harbor 0.25.x task variants, and validation evidence for Innodata AI Hackathon Track 1: Coding Task Factory.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#hero">
+        <span class="brand-tag">Track 1</span>
+        <span>Coding Task Factory</span>
+      </a>
+      <nav class="site-nav" aria-label="Section navigation">
+        <a href="#hero">Overview</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#validation">Validation</a>
+        <a href="#technical">Technical</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#demo">Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="workbench-bar" role="region" aria-label="Dynamic workbench controls" data-tour-id="workbench">
+    <div class="container workbench-inner">
+      <div class="workbench-status">
+        <span id="app-mode-badge" class="badge badge-neutral">Static Mode</span>
+        <span id="auth-status-badge" class="badge badge-neutral" hidden>Unlocked</span>
+      </div>
+      <div class="workbench-buttons">
+        <button id="open-project-modal-btn" type="button" class="btn btn-sm" data-tour-id="configure-project">Configure Project &amp; Repo</button>
+        <button id="open-studio-modal-btn" type="button" class="btn btn-sm" data-tour-id="env-validator">Env &amp; Validator</button>
+        <button id="export-json-btn" type="button" class="btn btn-sm">Download JSON</button>
+        <label class="btn btn-sm" for="import-json-input" tabindex="0">Import JSON</label>
+        <input id="import-json-input" type="file" accept=".json,application/json" hidden>
+        <button id="open-auth-modal-btn" type="button" class="btn btn-sm" hidden>Passcode Lock</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <div class="container">
+      <div id="data-notice" class="notice-banner" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <!-- 1. Hero -->
+    <section id="hero" class="section hero-section" aria-labelledby="hero-team">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-badges">
+            <span id="hero-track" class="badge badge-neutral">Innodata AI Hackathon – Track 1: Coding Task Factory</span>
+            <span class="badge badge-neutral">Harbor 0.25.x Package</span>
+          </div>
+          <h1 id="hero-team" class="hero-title">Loading team…</h1>
+          <p class="hero-subtitle">
+            Automated pipeline that reads a local clone of an allowed public repository at a pinned starting commit and synthesizes realistic feature-development task packages with isolated reference patches, tests, and Docker environments.
+          </p>
+        </div>
+
+        <div class="hero-meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">Chosen Repository</div>
+            <div id="hero-repo" class="meta-value">Loading…</div>
+            <div id="hero-repo-meta" class="task-block"></div>
+          </div>
+
+          <div class="meta-box">
+            <div class="meta-label">Pinned Base Commit (40-char SHA)</div>
+            <div class="commit-row">
+              <code id="hero-commit" class="commit-code">Loading…</code>
+              <button id="copy-commit-btn" type="button" class="btn btn-sm" aria-label="Copy base commit hash">Copy</button>
+              <button id="hero-pin-commit-btn" type="button" class="btn btn-sm">Pin from Git</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="allowed-repos" aria-label="Allowed repositories in Track 1">
+          <span class="repo-chip">Allowed Track 1 repos:</span>
+          <div id="allowed-repos-list" class="allowed-repos" style="margin-top:0;"></div>
+        </div>
+
+        <div class="metrics-grid" aria-label="Headline metrics">
+          <div class="metric-card">
+            <div class="metric-label">Tasks Generated</div>
+            <div id="metric-generated" class="metric-value">pending</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Tasks Passing Validation Matrix</div>
+            <div id="metric-validated" class="metric-value">pending</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Mutation-Test Kill Rate</div>
+            <div id="metric-mutation" class="metric-value">pending</div>
+          </div>
+        </div>
+        <p id="metrics-note" class="metric-note"></p>
+      </div>
+    </section>
+
+    <!-- 2. Pipeline -->
+    <section id="pipeline" class="section" aria-labelledby="pipeline-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="section-eyebrow">Architecture</p>
+            <h2 id="pipeline-heading" class="section-title">10-Stage Task Factory Pipeline</h2>
+            <p class="section-desc">
+              End-to-end automated flow from clean local repository ingest to validated Harbor 0.25.x task packages.
+            </p>
+          </div>
+          <button id="edit-pipeline-btn" type="button" class="btn btn-sm">Edit Steps / Models</button>
+        </div>
+        <ol id="pipeline-list" class="pipeline-list"></ol>
+      </div>
+    </section>
+
+    <!-- 3. Task Gallery -->
+    <section id="tasks" class="section" aria-labelledby="tasks-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="section-eyebrow">Generated Packages</p>
+            <h2 id="tasks-heading" class="section-title">Task Variant Gallery</h2>
+            <p class="section-desc">
+              Select any task card (click or press Enter/Space) to inspect <code>instruction.md</code>, package files, <code>task.toml</code>, export to disk, or run Harbor validation.
+            </p>
+          </div>
+          <button id="add-task-btn" type="button" class="btn btn-primary btn-sm">+ New Task Variant</button>
+        </div>
+
+        <div class="filter-bar" role="search" aria-label="Filter tasks">
+          <div class="filter-pills" role="group" aria-label="Filter by validation status">
+            <button type="button" class="pill-btn active" data-status-filter="all">All</button>
+            <button type="button" class="pill-btn" data-status-filter="validated">Validated</button>
+            <button type="button" class="pill-btn" data-status-filter="pending">Pending</button>
+            <button type="button" class="pill-btn" data-status-filter="fail">Fail</button>
+          </div>
+          <input id="task-search-input" type="search" class="input search-input" placeholder="Search tasks by ID, title, or behaviour…" aria-label="Search tasks">
+        </div>
+
+        <div id="task-grid" class="task-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Validation Evidence -->
+    <section id="validation" class="section" aria-labelledby="validation-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="section-eyebrow">Evidence</p>
+            <h2 id="validation-heading" class="section-title">Validation Matrix &amp; Mutation Testing</h2>
+            <p class="section-desc">
+              Every task package is verified with Harbor 0.25.x under both <code>nop</code> (baseline, expected 0.0) and <code>oracle</code> (reference patch, expected 1.0).
+            </p>
+          </div>
+          <button id="run-validate-inline-btn" type="button" class="btn btn-primary btn-sm">Run Data Validator</button>
+        </div>
+
+        <div id="inline-validate-output" class="terminal-box" style="margin-bottom:1rem;" hidden></div>
+
+        <div class="rules-box">
+          <h3>Harbor 0.25.x Reward Rules</h3>
+          <ul id="reward-rules-list"></ul>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">nop Run (Expected 0.0)</th>
+                <th scope="col">oracle Run (Expected 1.0)</th>
+                <th scope="col">Status</th>
+                <th scope="col">Evidence &amp; Actions</th>
+              </tr>
+            </thead>
+            <tbody id="validation-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="section-header-row" style="margin-top:2rem; margin-bottom:0.75rem;">
+          <h3 class="subsection-title" style="margin:0;">Mutation Testing</h3>
+          <button id="toggle-mutation-form-btn" type="button" class="btn btn-sm">Update Mutation Results</button>
+        </div>
+        <div class="metrics-grid" aria-label="Mutation testing metrics">
+          <div class="metric-card">
+            <div class="metric-label">Broken Implementations (Mutants)</div>
+            <div id="mut-total" class="metric-value">pending</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Mutants Caught by Tests</div>
+            <div id="mut-caught" class="metric-value">pending</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Mutation Kill Rate</div>
+            <div id="mut-rate" class="metric-value">pending</div>
+          </div>
+        </div>
+        <p id="mut-notes" class="metric-note"></p>
+
+        <form id="mutation-form" class="inline-panel" hidden>
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="form-label">Broken Implementations (Total Mutants)</span>
+              <input id="mut-total-input" type="text" class="input input-mono" placeholder="e.g. 20 or pending">
+            </label>
+            <label class="form-field">
+              <span class="form-label">Mutants Caught</span>
+              <input id="mut-caught-input" type="text" class="input input-mono" placeholder="e.g. 18 or pending">
+            </label>
+          </div>
+          <label class="form-field" style="margin-top:0.75rem;">
+            <span class="form-label">Methodology / Notes</span>
+            <textarea id="mut-notes-input" class="textarea"></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Save Mutation Results</button>
+            <button id="cancel-mutation-btn" type="button" class="btn btn-sm">Cancel</button>
+          </div>
+        </form>
+
+        <div class="section-header-row" style="margin-top:2rem; margin-bottom:0.75rem;">
+          <h3 class="subsection-title" style="margin:0;">Failure Cases &amp; Manual Fixes</h3>
+          <button id="toggle-manual-form-btn" type="button" class="btn btn-sm">+ Log Manual Fix</button>
+        </div>
+        <form id="manual-fix-form" class="inline-panel" style="margin-bottom:1rem;" hidden>
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="form-label">Task ID</span>
+              <input id="manual-task-input" type="text" class="input input-mono" value="task-01" required>
+            </label>
+            <label class="form-field">
+              <span class="form-label">Status</span>
+              <select id="manual-status-input" class="select">
+                <option value="resolved">resolved</option>
+                <option value="pending">pending</option>
+              </select>
+            </label>
+          </div>
+          <label class="form-field" style="margin-top:0.75rem;">
+            <span class="form-label">Failure Case</span>
+            <textarea id="manual-failure-input" class="textarea" required placeholder="Describe the failure encountered during Docker build or Harbor run…"></textarea>
+          </label>
+          <label class="form-field" style="margin-top:0.75rem;">
+            <span class="form-label">Manual Fix Applied</span>
+            <textarea id="manual-fix-input" class="textarea" required placeholder="Describe the manual edit made…"></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Add Manual Fix Entry</button>
+            <button id="cancel-manual-btn" type="button" class="btn btn-sm">Cancel</button>
+          </div>
+        </form>
+        <div id="manual-fixes-list" class="manual-list"></div>
+      </div>
+    </section>
+
+    <!-- 5. Technical Explanation -->
+    <section id="technical" class="section" aria-labelledby="technical-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="section-eyebrow">Engineering</p>
+            <h2 id="technical-heading" class="section-title">Technical Explanation &amp; Declarations</h2>
+            <p class="section-desc">
+              Design decisions, assumptions, reused components, declared models/agents, and the strategy ensuring 5 distinct feature variants.
+            </p>
+          </div>
+          <button id="edit-technical-btn" type="button" class="btn btn-sm">Edit Technical Notes</button>
+        </div>
+
+        <div class="tech-grid">
+          <article class="info-card">
+            <h3>Design Decisions</h3>
+            <ul id="tech-design-list"></ul>
+          </article>
+          <article class="info-card">
+            <h3>Assumptions</h3>
+            <ul id="tech-assumptions-list"></ul>
+          </article>
+          <article class="info-card">
+            <h3>Reused Components</h3>
+            <ul id="tech-reused-list"></ul>
+          </article>
+        </div>
+
+        <article class="info-card" style="margin-bottom: 1.25rem;">
+          <h3>Task-Variation Strategy</h3>
+          <p id="tech-variation-text" class="task-block"></p>
+        </article>
+
+        <h3 class="subsection-title">Declared Models &amp; Coding Agents</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Pipeline Component</th>
+                <th scope="col">Model / Coding Agent</th>
+                <th scope="col">Role</th>
+              </tr>
+            </thead>
+            <tbody id="models-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Reproduce -->
+    <section id="reproduce" class="section" aria-labelledby="reproduce-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Repeatability</p>
+          <h2 id="reproduce-heading" class="section-title">Reproduce Setup &amp; Validation</h2>
+          <p class="section-desc">
+            Exact environment requirements, pipeline invocation, and Harbor 0.25.x validation commands.
+          </p>
+        </div>
+
+        <article class="info-card">
+          <h3>Prerequisites</h3>
+          <ul id="repro-requirements"></ul>
+        </article>
+
+        <div id="repro-commands" class="cmd-list"></div>
+      </div>
+    </section>
+
+    <!-- 7. Demo -->
+    <section id="demo" class="section" aria-labelledby="demo-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="section-eyebrow">Walkthrough</p>
+            <h2 id="demo-heading" class="section-title">Demo Recording</h2>
+            <p class="section-desc">
+              Video walkthrough of the Coding Task Factory pipeline and Harbor validation runs.
+            </p>
+          </div>
+          <button id="toggle-demo-form-btn" type="button" class="btn btn-sm">Configure Video URL</button>
+        </div>
+
+        <form id="demo-url-form" class="inline-panel" style="margin-bottom:1rem;" hidden>
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="form-label">Demo Video URL (YouTube or MP4/WebM path)</span>
+              <input id="demo-url-input" type="text" class="input input-mono" placeholder="https://www.youtube.com/watch?v=... or assets/demo.mp4">
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Save Video URL</button>
+            <button id="cancel-demo-btn" type="button" class="btn btn-sm">Cancel</button>
+          </div>
+        </form>
+
+        <div id="demo-container" class="demo-frame" data-tour-id="demo-player"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hover Tour Tab & Floating Website Guide -->
+  <aside id="tour-hover-dock" class="tour-hover-dock" aria-label="Website Tour and Element Guide">
+    <button id="tour-tab-trigger" type="button" class="tour-tab-trigger" aria-expanded="false" aria-controls="tour-hover-panel">
+      <span class="tour-tab-dot" aria-hidden="true"></span>
+      <span>Site Tour</span>
+    </button>
+    <div id="tour-hover-panel" class="tour-hover-panel" role="region" aria-label="Interactive Website Tour">
+      <div class="tour-panel-head">
+        <div>
+          <div class="task-id">Interactive Guide</div>
+          <h2 class="tour-panel-title">Website Tour &amp; Elements</h2>
+        </div>
+        <button id="tour-panel-pin-btn" type="button" class="btn btn-sm" aria-pressed="false" title="Keep panel open">Pin</button>
+      </div>
+
+      <div class="tour-panel-actions">
+        <button id="start-guided-tour-btn" type="button" class="btn btn-primary btn-sm">Start Guided Tour</button>
+        <button id="toggle-hover-inspect-btn" type="button" class="btn btn-sm" aria-pressed="false">Inspect on Hover: Off</button>
+      </div>
+
+      <p class="tour-panel-hint">
+        Hover any item below to highlight and explain that section, or turn on <strong>Inspect on Hover</strong> to explain elements directly as you move your cursor.
+      </p>
+
+      <ul id="tour-elements-list" class="tour-elements-list"></ul>
+
+      <div id="tour-hover-detail" class="tour-hover-detail">
+        <strong id="tour-hover-detail-title">Hover an item above</strong>
+        <p id="tour-hover-detail-desc" class="task-block" style="margin-top:0.25rem;">
+          Point at any website area in this list to see what it shows, where its data lives, and how to test it.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Guided Tour Spotlight Card -->
+  <div id="tour-spotlight-card" class="tour-spotlight-card" role="dialog" aria-modal="false" aria-labelledby="spotlight-title" hidden>
+    <div class="spotlight-head">
+      <span id="spotlight-step-badge" class="step-num">Step 1 / 8</span>
+      <button id="spotlight-close-btn" type="button" class="btn btn-sm" aria-label="End tour">Close</button>
+    </div>
+    <h3 id="spotlight-title" class="spotlight-title"></h3>
+    <p id="spotlight-desc" class="task-block"></p>
+    <p id="spotlight-how" class="spotlight-how"></p>
+    <div class="spotlight-actions">
+      <button id="spotlight-prev-btn" type="button" class="btn btn-sm">← Back</button>
+      <button id="spotlight-next-btn" type="button" class="btn btn-primary btn-sm">Next →</button>
+    </div>
+  </div>
+
+  <!-- Live Hover Element Explainer Tooltip -->
+  <div id="hover-inspector-tooltip" class="hover-inspector-tooltip" role="tooltip" hidden>
+    <div id="hover-tip-title" class="hover-tip-title"></div>
+    <div id="hover-tip-desc" class="hover-tip-desc"></div>
+  </div>
+
+  <!-- 8. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>License</h3>
+        <p id="footer-license">Loading…</p>
+      </div>
+      <div>
+        <h3>Repository</h3>
+        <p id="footer-repo">Loading…</p>
+      </div>
+      <div>
+        <h3>Team Members</h3>
+        <ul id="footer-members"></ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Task Detail & Workbench Modal -->
+  <div id="task-detail-backdrop" class="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="detail-panel">
+      <div class="detail-header">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <span id="detail-task-id" class="task-id"></span>
+            <span id="detail-status-badge"></span>
+            <span id="detail-disk-badge" class="badge badge-neutral" hidden></span>
+          </div>
+          <h2 id="detail-title" class="detail-title">Task Details</h2>
+        </div>
+        <button id="detail-close-btn" type="button" class="btn btn-sm" aria-label="Close task detail panel">Close (Esc)</button>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Task modal tabs">
+        <button id="tab-inspect-btn" type="button" role="tab" aria-selected="true" class="tab-btn active">Inspect Package</button>
+        <button id="tab-edit-btn" type="button" role="tab" aria-selected="false" class="tab-btn">Edit, Export &amp; Run</button>
+      </div>
+
+      <div id="detail-inspect-tab" class="detail-body">
+        <div class="task-stats">
+          <div class="task-stat-item"><span class="task-stat-label">fail_to_pass</span><span id="detail-f2p" class="task-stat-val"></span></div>
+          <div class="task-stat-item"><span class="task-stat-label">pass_to_pass</span><span id="detail-p2p" class="task-stat-val"></span></div>
+          <div class="task-stat-item"><span class="task-stat-label">nop reward</span><span id="detail-nop" class="task-stat-val"></span></div>
+          <div class="task-stat-item"><span class="task-stat-label">oracle reward</span><span id="detail-oracle" class="task-stat-val"></span></div>
+        </div>
+        <p class="task-block"><strong>Why it is a distinct variant: </strong><span id="detail-variation"></span></p>
+        <div>
+          <h3 class="detail-section-title">instruction.md</h3>
+          <pre id="detail-instruction" class="code-pre"></pre>
+        </div>
+        <div>
+          <h3 class="detail-section-title">Package File Tree</h3>
+          <pre id="detail-tree" class="code-pre"></pre>
+        </div>
+        <div>
+          <h3 class="detail-section-title">task.toml</h3>
+          <pre id="detail-toml" class="code-pre"></pre>
+        </div>
+      </div>
+
+      <form id="detail-edit-tab" class="detail-body" hidden>
+        <div class="form-grid">
+          <label class="form-field">
+            <span class="form-label">Task Title</span>
+            <input id="edit-task-title" type="text" class="input" required>
+          </label>
+          <label class="form-field">
+            <span class="form-label">Status</span>
+            <select id="edit-task-status" class="select">
+              <option value="pending">pending</option>
+              <option value="validated">validated (requires nop=0.0 &amp; oracle=1.0)</option>
+              <option value="fail">fail</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span class="form-label">fail_to_pass count</span>
+            <input id="edit-task-f2p" type="text" class="input input-mono" placeholder="pending or integer">
+          </label>
+          <label class="form-field">
+            <span class="form-label">pass_to_pass count</span>
+            <input id="edit-task-p2p" type="text" class="input input-mono" placeholder="pending or integer">
+          </label>
+          <label class="form-field">
+            <span class="form-label">nop_reward</span>
+            <input id="edit-task-nop" type="text" class="input input-mono" placeholder="pending or 0.0">
+          </label>
+          <label class="form-field">
+            <span class="form-label">oracle_reward</span>
+            <input id="edit-task-oracle" type="text" class="input input-mono" placeholder="pending or 1.0">
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span class="form-label">Behaviour / Rules Changed</span>
+          <textarea id="edit-task-behaviour" class="textarea"></textarea>
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Why It Is a Distinct Variant</span>
+          <textarea id="edit-task-variation" class="textarea"></textarea>
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">instruction.md</span>
+          <textarea id="edit-task-instruction" class="textarea textarea-mono" style="min-height:140px;"></textarea>
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">task.toml</span>
+          <textarea id="edit-task-toml" class="textarea textarea-mono" style="min-height:140px;"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-sm">Save Task Changes</button>
+          <button id="export-task-pkg-btn" type="button" class="btn btn-sm">Export Harbor Package (tasks/&lt;id&gt;/)</button>
+          <button id="run-harbor-nop-btn" type="button" class="btn btn-sm">Run harbor nop</button>
+          <button id="run-harbor-oracle-btn" type="button" class="btn btn-sm">Run harbor oracle</button>
+          <button id="delete-task-btn" type="button" class="btn btn-danger btn-sm">Delete Task</button>
+        </div>
+
+        <div id="harbor-live-console" class="terminal-box" hidden></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Project, Repo & Technical Editor Modal -->
+  <div id="project-modal-backdrop" class="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" hidden>
+    <div class="detail-panel">
+      <div class="detail-header">
+        <div>
+          <span class="task-id">Workspace Configuration</span>
+          <h2 id="project-modal-title" class="detail-title">Configure Project, Repo &amp; Declarations</h2>
+        </div>
+        <button id="project-modal-close-btn" type="button" class="btn btn-sm">Close (Esc)</button>
+      </div>
+      <form id="project-config-form" class="detail-body">
+        <div class="inline-panel" style="margin-top:0;">
+          <h3 class="detail-section-title">Real Git Repository Inspector &amp; Cloner (Server Mode)</h3>
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="form-label">Local Git Clone Path</span>
+              <input id="git-local-path-input" type="text" class="input input-mono" placeholder="/path/to/local/click">
+            </label>
+            <label class="form-field">
+              <span class="form-label">Or Clone Allowed Track 1 Repo into ./repos/</span>
+              <select id="git-clone-select" class="select">
+                <option value="">-- Select allowed repo to clone --</option>
+                <option value="pallets/click">pallets/click (Python / pytest)</option>
+                <option value="colinhacks/zod">colinhacks/zod (TypeScript / vitest)</option>
+                <option value="open-source-parsers/jsoncpp">open-source-parsers/jsoncpp (C++ / CMake)</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button id="inspect-git-btn" type="button" class="btn btn-sm">Inspect Local Repo &amp; Read Commit</button>
+            <button id="clone-repo-btn" type="button" class="btn btn-sm">Clone Selected Repo</button>
+          </div>
+          <div id="git-inspect-result" class="terminal-box" hidden></div>
+        </div>
+
+        <div class="form-grid">
+          <label class="form-field">
+            <span class="form-label">Team Name</span>
+            <input id="cfg-team-name" type="text" class="input" required>
+          </label>
+          <label class="form-field">
+            <span class="form-label">License</span>
+            <input id="cfg-license" type="text" class="input">
+          </label>
+          <label class="form-field">
+            <span class="form-label">Submission Repo URL</span>
+            <input id="cfg-sub-url" type="text" class="input input-mono">
+          </label>
+          <label class="form-field">
+            <span class="form-label">Chosen Target Repo</span>
+            <select id="cfg-repo-preset" class="select">
+              <option value="pallets/click">pallets/click (Python, pytest)</option>
+              <option value="colinhacks/zod">colinhacks/zod (TypeScript, vitest, pnpm)</option>
+              <option value="open-source-parsers/jsoncpp">open-source-parsers/jsoncpp (C++, CMake/ctest)</option>
+              <option value="custom">Custom / Other</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span class="form-label">Repo Name</span>
+            <input id="cfg-repo-name" type="text" class="input input-mono" required>
+          </label>
+          <label class="form-field">
+            <span class="form-label">Language</span>
+            <input id="cfg-repo-lang" type="text" class="input">
+          </label>
+          <label class="form-field">
+            <span class="form-label">Test Runner</span>
+            <input id="cfg-repo-runner" type="text" class="input">
+          </label>
+          <label class="form-field">
+            <span class="form-label">Base Commit (40-char SHA)</span>
+            <input id="cfg-base-commit" type="text" class="input input-mono" required>
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span class="form-label">Team Members (one per line: Name | Role)</span>
+          <textarea id="cfg-members" class="textarea textarea-mono"></textarea>
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Pipeline Steps (JSON array or edit per-step tool/model)</span>
+          <textarea id="cfg-pipeline-json" class="textarea textarea-mono" style="min-height:120px;"></textarea>
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Technical Explanation (JSON)</span>
+          <textarea id="cfg-technical-json" class="textarea textarea-mono" style="min-height:140px;"></textarea>
+        </label>
+
+        <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem;">
+          <input id="cfg-propagate-tasks" type="checkbox" checked>
+          <span>Propagate repo name, base_commit, and license into all tasks' <code>task.toml</code></span>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-sm">Save Project Configuration</button>
+          <button id="project-modal-cancel-btn" type="button" class="btn btn-sm">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Environment, Validator & Log Studio Modal -->
+  <div id="studio-modal-backdrop" class="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="studio-modal-title" hidden>
+    <div class="detail-panel">
+      <div class="detail-header">
+        <div>
+          <span class="task-id">Real-World Verification</span>
+          <h2 id="studio-modal-title" class="detail-title">Environment Probe, Data Validator &amp; Logs</h2>
+        </div>
+        <button id="studio-modal-close-btn" type="button" class="btn btn-sm">Close (Esc)</button>
+      </div>
+      <div class="detail-body">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <h3 class="detail-section-title" style="margin:0;">Host Toolchain Readiness</h3>
+            <button id="refresh-env-btn" type="button" class="btn btn-sm">Re-check Toolchain</button>
+          </div>
+          <div id="env-grid" class="env-grid"></div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <h3 class="detail-section-title" style="margin:0;">Data &amp; Package Gate Check (check_data.js)</h3>
+            <button id="studio-validate-btn" type="button" class="btn btn-primary btn-sm">Run Validation Gate</button>
+          </div>
+          <div id="studio-validate-terminal" class="terminal-box">Click "Run Validation Gate" to inspect base_commit, reward gates, and disk exports.</div>
+        </div>
+
+        <form id="log-upload-form" class="inline-panel" style="margin-top:0;">
+          <h3 class="detail-section-title">Attach / Upload Real Harbor Log</h3>
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="form-label">Task ID</span>
+              <select id="log-task-select" class="select"></select>
+            </label>
+            <label class="form-field">
+              <span class="form-label">Agent</span>
+              <select id="log-agent-select" class="select">
+                <option value="nop">nop (expected 0.0)</option>
+                <option value="oracle">oracle (expected 1.0)</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span class="form-label">Measured Reward (optional override)</span>
+              <input id="log-reward-input" type="text" class="input input-mono" placeholder="auto-parse or 0.0 / 1.0">
+            </label>
+            <label class="form-field">
+              <span class="form-label">Choose .log File</span>
+              <input id="log-file-input" type="file" accept=".log,.txt" class="input">
+            </label>
+          </div>
+          <label class="form-field" style="margin-top:0.65rem;">
+            <span class="form-label">Or Paste Harbor Log Output</span>
+            <textarea id="log-content-input" class="textarea textarea-mono" placeholder="Paste stdout/stderr from harbor run -p ..."></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Save Log to evidence/logs/</button>
+          </div>
+        </form>
+
+        <div>
+          <h3 class="detail-section-title">Log File Viewer</h3>
+          <pre id="log-viewer-pre" class="code-pre">Select "View Log" on a task row to inspect its stored evidence log.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Passcode Auth Modal -->
+  <div id="auth-modal-backdrop" class="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="detail-panel" style="max-width:460px;">
+      <div class="detail-header">
+        <div>
+          <span class="task-id">Security</span>
+          <h2 id="auth-modal-title" class="detail-title">Workspace Passcode Lock</h2>
+        </div>
+        <button id="auth-modal-close-btn" type="button" class="btn btn-sm">Close</button>
+      </div>
+      <div class="detail-body">
+        <p id="auth-modal-desc" class="task-block"></p>
+        <form id="auth-login-form" hidden>
+          <label class="form-field">
+            <span class="form-label">Enter Passcode to Unlock Mutations &amp; CLI Runners</span>
+            <input id="auth-login-passcode" type="password" class="input" required minlength="6">
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Unlock Workspace</button>
+          </div>
+        </form>
+        <form id="auth-setup-form">
+          <label id="auth-current-wrap" class="form-field" style="margin-bottom:0.6rem;" hidden>
+            <span class="form-label">Current Passcode</span>
+            <input id="auth-current-passcode" type="password" class="input">
+          </label>
+          <label class="form-field">
+            <span class="form-label">New Passcode (min 6 characters)</span>
+            <input id="auth-new-passcode" type="password" class="input" minlength="6" placeholder="Set a local workspace passcode">
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Save Passcode</button>
+            <button id="auth-disable-btn" type="button" class="btn btn-danger btn-sm" hidden>Disable Passcode</button>
+            <button id="auth-logout-btn" type="button" class="btn btn-sm" hidden>Lock Now</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Offline snapshot for file:// access with zero CORS console errors (synced via scripts/check_data.js --sync-offline) -->
+  <script id="offline-project-data" type="application/json">
+{
+  "is_placeholder": false,
+  "team": {
+    "name": "PLACEHOLDER — Code Crafter",
+    "track": "Innodata AI Hackathon – Track 1: Coding Task Factory",
+    "members": [
+      {
+        "name": "PLACEHOLDER — Member 1",
+        "role": "Pipeline Architecture & Feature Synthesis"
+      },
+      {
+        "name": "PLACEHOLDER — Member 2",
+        "role": "Harbor Packaging, Docker & Validation"
+      },
+      {
+        "name": "PLACEHOLDER — Member 3",
+        "role": "Test Generation & Mutation Analysis"
+      }
+    ],
+    "license": "PLACEHOLDER — Match chosen repository license (e.g., BSD-3-Clause / MIT)",
+    "submission_repo_url": "PLACEHOLDER — https://github.com/your-org/track1-coding-task-factory"
+  },
+  "target_repo": {
+    "name": "PLACEHOLDER — [REPO NAME]",
+    "url": "PLACEHOLDER — https://github.com/pallets/click",
+    "language": "PLACEHOLDER — Python | TypeScript | C++",
+    "test_runner": "PLACEHOLDER — pytest | vitest (pnpm) | CMake / ctest",
+    "base_commit": "PLACEHOLDER_40_CHAR_HASH",
+    "allowed_repos": [
+      {
+        "name": "pallets/click",
+        "language": "Python",
+        "test_runner": "pytest"
+      },
+      {
+        "name": "colinhacks/zod",
+        "language": "TypeScript",
+        "test_runner": "vitest, pnpm"
+      },
+      {
+        "name": "open-source-parsers/jsoncpp",
+        "language": "C++",
+        "test_runner": "CMake / ctest"
+      }
+    ]
+  },
+  "metrics": {
+    "tasks_generated": "pending",
+    "tasks_validated": "pending",
+    "mutation_kill_rate": "pending",
+    "headline_note": "5 placeholder task slots ready; measured metrics stay 'pending' until Harbor 0.25.x validation runs complete."
+  },
+  "pipeline_steps": [
+    {
+      "step": 1,
+      "name": "Repo ingest",
+      "description": "Read a clean local clone of the selected public repository without modifying upstream files or history.",
+      "tool_or_model": "PLACEHOLDER — git CLI / local workspace reader"
+    },
+    {
+      "step": 2,
+      "name": "Commit pinning",
+      "description": "Pin the exact 40-character base_commit hash and record repository metadata and license for reproducibility.",
+      "tool_or_model": "PLACEHOLDER — git rev-parse / metadata extractor"
+    },
+    {
+      "step": 3,
+      "name": "Feature proposal",
+      "description": "Analyze architecture and existing test suites to propose realistic feature-development tasks (never bug fixes).",
+      "tool_or_model": "PLACEHOLDER — Declare LLM / coding agent"
+    },
+    {
+      "step": 4,
+      "name": "Variation check",
+      "description": "Screen candidate proposals for non-overlapping subsystems, API contracts, and distinct test surfaces across all 5 variants.",
+      "tool_or_model": "PLACEHOLDER — Similarity check + LLM reviewer"
+    },
+    {
+      "step": 5,
+      "name": "Instruction writing",
+      "description": "Draft unambiguous, self-contained instruction.md specifications describing desired behaviour and constraints.",
+      "tool_or_model": "PLACEHOLDER — Declare LLM / instruction generator"
+    },
+    {
+      "step": 6,
+      "name": "Reference patch",
+      "description": "Generate and verify the oracle reference solution patch against the pinned base commit.",
+      "tool_or_model": "PLACEHOLDER — Declare coding agent / git diff"
+    },
+    {
+      "step": 7,
+      "name": "Test generation",
+      "description": "Produce isolated fail_to_pass.json feature tests and pass_to_pass.json regression tests plus runner scripts.",
+      "tool_or_model": "PLACEHOLDER — Declare coding agent / native test runner"
+    },
+    {
+      "step": 8,
+      "name": "Docker build",
+      "description": "Build the task environment/Dockerfile pinned to base_commit with all offline build and test dependencies.",
+      "tool_or_model": "Docker Engine / environment builder"
+    },
+    {
+      "step": 9,
+      "name": "nop/oracle validation",
+      "description": "Execute Harbor 0.25.x validation matrix: nop agent must score 0.0 and oracle agent must score 1.0.",
+      "tool_or_model": "harbor==0.25.* (nop & oracle)"
+    },
+    {
+      "step": 10,
+      "name": "Packaging",
+      "description": "Assemble compliant Harbor 0.25.x task directories with task.toml, solution/, tests/, environment/, and evidence logs.",
+      "tool_or_model": "PLACEHOLDER — Packager + schema check script"
+    }
+  ],
+  "validation_summary": {
+    "harbor_version": "0.25.x",
+    "reward_rules": [
+      "Any regression failure in pass_to_pass → reward 0.0",
+      "All fail_to_pass feature tests pass (and zero regressions) → reward 1.0",
+      "Partial feature pass with zero regressions → share of passing fail_to_pass tests",
+      "null → environmental or container crash (must be diagnosed before acceptance)"
+    ]
+  },
+  "mutation_testing": {
+    "status": "pending",
+    "mutants_total": "pending",
+    "mutants_caught": "pending",
+    "kill_rate": "pending",
+    "notes": "PLACEHOLDER — Deliberately introduce broken implementations (e.g., inverted boundary checks, omitted edge-case handling, wrong return formats) into each oracle patch to verify test-suite sensitivity."
+  },
+  "manual_fixes": [
+    {
+      "id": "MANUAL-01",
+      "task_id": "task-01",
+      "label": "MANUAL",
+      "failure_case": "PLACEHOLDER — No failures recorded yet (awaiting initial Harbor nop/oracle run).",
+      "fix_applied": "PLACEHOLDER — Document any manual Dockerfile, test-harness, or instruction edits here and mark them clearly as MANUAL.",
+      "status": "pending"
+    }
+  ],
+  "technical_explanation": {
+    "design_decisions": [
+      "PLACEHOLDER — Harbor 0.25.x package layout: every generated task is emitted as an isolated container-ready package (instruction.md, task.toml, environment/Dockerfile, solution/, tests/) with zero mutations to the source clone.",
+      "PLACEHOLDER — Strict feature-vs-regression split: pass_to_pass.json anchors existing upstream tests while fail_to_pass.json targets only the newly specified feature contract.",
+      "PLACEHOLDER — Deterministic commit pinning: all tasks reference a single verified 40-character base_commit hash for apples-to-apples comparison across variants."
+    ],
+    "assumptions": [
+      "PLACEHOLDER — Evaluations run inside Docker with network disabled during test execution once the base image is built.",
+      "PLACEHOLDER — Generated tasks introduce new backwards-compatible capabilities or flags rather than fixing pre-existing bugs."
+    ],
+    "reused_components": [
+      "Harbor 0.25.x CLI runner and reward evaluation semantics",
+      "Upstream repository build configuration and native test runner"
+    ],
+    "models_and_agents": [
+      {
+        "component": "Feature proposal & variation planner",
+        "model_or_agent": "PLACEHOLDER — Declare exact model / agent name and version",
+        "role": "Explores the pinned repository and proposes 5 orthogonal feature specifications."
+      },
+      {
+        "component": "Instruction & oracle patch author",
+        "model_or_agent": "PLACEHOLDER — Declare exact model / agent name and version",
+        "role": "Writes instruction.md and produces the reference solution patch."
+      },
+      {
+        "component": "Test suite & mutant generator",
+        "model_or_agent": "PLACEHOLDER — Declare exact model / agent name and version",
+        "role": "Generates fail_to_pass / pass_to_pass tests and evaluates mutation kill rate."
+      }
+    ],
+    "variation_strategy": "PLACEHOLDER — Describe how the 5 task variants cover distinct functional dimensions (e.g., CLI option parsing vs. context lifecycle vs. serialization/formatting vs. error reporting vs. composable extensions) so no two tasks share the same implementation surface or test assertions."
+  },
+  "reproduce": {
+    "requirements": [
+      "Python 3.10+ with Harbor 0.25.x (`pip install \"harbor==0.25.*\"`)",
+      "Docker Engine running locally with sufficient disk space for task images",
+      "Local clone of the chosen allowed repository checked out at the pinned 40-character base_commit"
+    ],
+    "commands": [
+      {
+        "label": "1. Install Harbor 0.25.x",
+        "command": "pip install \"harbor==0.25.*\""
+      },
+      {
+        "label": "2. Verify Docker is running",
+        "command": "docker info"
+      },
+      {
+        "label": "3. Run the Coding Task Factory pipeline",
+        "command": "PLACEHOLDER — python3 -m task_factory --repo ./repos/<repo> --commit <40_CHAR_HASH> --out ./tasks --variants 5"
+      },
+      {
+        "label": "4. Run nop validation (expected reward: 0.0)",
+        "command": "harbor run -p ./tasks/task-01 -a nop -k 1"
+      },
+      {
+        "label": "5. Run oracle validation (expected reward: 1.0)",
+        "command": "harbor run -p ./tasks/task-01 -a oracle -k 1"
+      }
+    ]
+  }
+}
+  </script>
+  <script id="offline-tasks-data" type="application/json">
+{
+  "is_placeholder": true,
+  "tasks": [
+    {
+      "id": "task-01",
+      "title": "PLACEHOLDER — Variant 1: Core Option / Input Contract Extension",
+      "behaviour_changed": "PLACEHOLDER — Describe the new feature behaviour and public API/CLI rules introduced by Variant 1.",
+      "variation_note": "PLACEHOLDER — Distinct variant because it targets primary input parsing and validation contracts without overlapping downstream formatting or plugin hooks.",
+      "fail_to_pass_count": "pending",
+      "pass_to_pass_count": "pending",
+      "nop_reward": null,
+      "oracle_reward": null,
+      "status": "pending",
+      "nop_log": "evidence/logs/README.md",
+      "oracle_log": "evidence/logs/README.md",
+      "expected_nop_log": "evidence/logs/task-01-nop.log",
+      "expected_oracle_log": "evidence/logs/task-01-oracle.log",
+      "instruction_md": "# PLACEHOLDER — Task 01 Instruction\n\n## Goal\nImplement [PLACEHOLDER feature summary for Variant 1] in `[REPO NAME]`.\n\n## Requirements\n1. [PLACEHOLDER requirement 1 — new public behaviour].\n2. [PLACEHOLDER requirement 2 — edge-case and error handling].\n3. Preserve all existing upstream behaviour (regression tests must continue to pass).\n\n## Acceptance Criteria\n- All tests in `tests/fail_to_pass.json` pass after your change.\n- All tests in `tests/pass_to_pass.json` continue to pass.\n",
+      "file_tree": [
+        "task-01/",
+        "├── instruction.md",
+        "├── task.toml",
+        "├── environment/",
+        "│   └── Dockerfile",
+        "├── solution/",
+        "│   └── solve.sh",
+        "└── tests/",
+        "    ├── fail_to_pass.json",
+        "    ├── pass_to_pass.json",
+        "    └── test.sh"
+      ],
+      "task_toml": "version = \"0.25\"\n\n[metadata]\ntask_id = \"task-01\"\ntitle = \"PLACEHOLDER — Variant 1\"\nrepo = \"PLACEHOLDER — [REPO NAME]\"\nbase_commit = \"PLACEHOLDER_40_CHAR_HASH\"\nlicense = \"PLACEHOLDER — Match chosen repository license (e.g., BSD-3-Clause / MIT)\"\ncategory = \"feature-development\"\n\n[verifier]\ntimeout_sec = 300\n\n[agent]\ntimeout_sec = 600\n"
+    },
+    {
+      "id": "task-02",
+      "title": "PLACEHOLDER — Variant 2: Output Serialization & Formatting Mode",
+      "behaviour_changed": "PLACEHOLDER — Describe the structured output or serialization feature added in Variant 2.",
+      "variation_note": "PLACEHOLDER — Distinct variant because it modifies output serialization and formatting rules rather than input parsing.",
+      "fail_to_pass_count": "pending",
+      "pass_to_pass_count": "pending",
+      "nop_reward": null,
+      "oracle_reward": null,
+      "status": "pending",
+      "nop_log": "evidence/logs/README.md",
+      "oracle_log": "evidence/logs/README.md",
+      "expected_nop_log": "evidence/logs/task-02-nop.log",
+      "expected_oracle_log": "evidence/logs/task-02-oracle.log",
+      "instruction_md": "# PLACEHOLDER — Task 02 Instruction\n\n## Goal\nImplement [PLACEHOLDER feature summary for Variant 2] in `[REPO NAME]`.\n\n## Requirements\n1. [PLACEHOLDER output/serialization requirement].\n2. [PLACEHOLDER backwards-compatibility guarantee].\n3. Ensure deterministic formatting across edge-case inputs.\n\n## Acceptance Criteria\n- All tests in `tests/fail_to_pass.json` pass.\n- Zero regressions in `tests/pass_to_pass.json`.\n",
+      "file_tree": [
+        "task-02/",
+        "├── instruction.md",
+        "├── task.toml",
+        "├── environment/",
+        "│   └── Dockerfile",
+        "├── solution/",
+        "│   └── solve.sh",
+        "└── tests/",
+        "    ├── fail_to_pass.json",
+        "    ├── pass_to_pass.json",
+        "    └── test.sh"
+      ],
+      "task_toml": "version = \"0.25\"\n\n[metadata]\ntask_id = \"task-02\"\ntitle = \"PLACEHOLDER — Variant 2\"\nrepo = \"PLACEHOLDER — [REPO NAME]\"\nbase_commit = \"PLACEHOLDER_40_CHAR_HASH\"\nlicense = \"PLACEHOLDER — Match chosen repository license (e.g., BSD-3-Clause / MIT)\"\ncategory = \"feature-development\"\n\n[verifier]\ntimeout_sec = 300\n\n[agent]\ntimeout_sec = 600\n"
+    },
+    {
+      "id": "task-03",
+      "title": "PLACEHOLDER — Variant 3: Context / Lifecycle Hook Support",
+      "behaviour_changed": "PLACEHOLDER — Describe the runtime context, state propagation, or lifecycle hook feature in Variant 3.",
+      "variation_note": "PLACEHOLDER — Distinct variant because it introduces stateful lifecycle / execution-context semantics across nested calls.",
+      "fail_to_pass_count": "pending",
+      "pass_to_pass_count": "pending",
+      "nop_reward": null,
+      "oracle_reward": null,
+      "status": "pending",
+      "nop_log": "evidence/logs/README.md",
+      "oracle_log": "evidence/logs/README.md",
+      "expected_nop_log": "evidence/logs/task-03-nop.log",
+      "expected_oracle_log": "evidence/logs/task-03-oracle.log",
+      "instruction_md": "# PLACEHOLDER — Task 03 Instruction\n\n## Goal\nImplement [PLACEHOLDER feature summary for Variant 3] in `[REPO NAME]`.\n\n## Requirements\n1. [PLACEHOLDER lifecycle/context requirement].\n2. [PLACEHOLDER isolation/cleanup rules on error].\n\n## Acceptance Criteria\n- `tests/fail_to_pass.json` passes completely.\n- `tests/pass_to_pass.json` passes completely.\n",
+      "file_tree": [
+        "task-03/",
+        "├── instruction.md",
+        "├── task.toml",
+        "├── environment/",
+        "│   └── Dockerfile",
+        "├── solution/",
+        "│   └── solve.sh",
+        "└── tests/",
+        "    ├── fail_to_pass.json",
+        "    ├── pass_to_pass.json",
+        "    └── test.sh"
+      ],
+      "task_toml": "version = \"0.25\"\n\n[metadata]\ntask_id = \"task-03\"\ntitle = \"PLACEHOLDER — Variant 3\"\nrepo = \"PLACEHOLDER — [REPO NAME]\"\nbase_commit = \"PLACEHOLDER_40_CHAR_HASH\"\nlicense = \"PLACEHOLDER — Match chosen repository license (e.g., BSD-3-Clause / MIT)\"\ncategory = \"feature-development\"\n\n[verifier]\ntimeout_sec = 300\n\n[agent]\ntimeout_sec = 600\n"
+    },
+    {
+      "id": "task-04",
+      "title": "PLACEHOLDER — Variant 4: Diagnostics & Rich Error Metadata",
+      "behaviour_changed": "PLACEHOLDER — Describe the structured diagnostic / error-reporting extension in Variant 4.",
+      "variation_note": "PLACEHOLDER — Distinct variant because it enhances error metadata and failure diagnostics without altering happy-path outputs.",
+      "fail_to_pass_count": "pending",
+      "pass_to_pass_count": "pending",
+      "nop_reward": null,
+      "oracle_reward": null,
+      "status": "pending",
+      "nop_log": "evidence/logs/README.md",
+      "oracle_log": "evidence/logs/README.md",
+      "expected_nop_log": "evidence/logs/task-04-nop.log",
+      "expected_oracle_log": "evidence/logs/task-04-oracle.log",
+      "instruction_md": "# PLACEHOLDER — Task 04 Instruction\n\n## Goal\nImplement [PLACEHOLDER feature summary for Variant 4] in `[REPO NAME]`.\n\n## Requirements\n1. [PLACEHOLDER structured error/diagnostic requirement].\n2. [PLACEHOLDER backwards-compatibility for existing exception/error types].\n\n## Acceptance Criteria\n- `tests/fail_to_pass.json` passes completely.\n- `tests/pass_to_pass.json` passes completely.\n",
+      "file_tree": [
+        "task-04/",
+        "├── instruction.md",
+        "├── task.toml",
+        "├── environment/",
+        "│   └── Dockerfile",
+        "├── solution/",
+        "│   └── solve.sh",
+        "└── tests/",
+        "    ├── fail_to_pass.json",
+        "    ├── pass_to_pass.json",
+        "    └── test.sh"
+      ],
+      "task_toml": "version = \"0.25\"\n\n[metadata]\ntask_id = \"task-04\"\ntitle = \"PLACEHOLDER — Variant 4\"\nrepo = \"PLACEHOLDER — [REPO NAME]\"\nbase_commit = \"PLACEHOLDER_40_CHAR_HASH\"\nlicense = \"PLACEHOLDER — Match chosen repository license (e.g., BSD-3-Clause / MIT)\"\ncategory = \"feature-development\"\n\n[verifier]\ntimeout_sec = 300\n\n[agent]\ntimeout_sec = 600\n"
+    },
+    {
+      "id": "task-05",
+      "title": "PLACEHOLDER — Variant 5: Composable Utility / Predicate API",
+      "behaviour_changed": "PLACEHOLDER — Describe the composable helper, combinator, or configuration API added in Variant 5.",
+      "variation_note": "PLACEHOLDER — Distinct variant because it introduces a new composable API surface and multi-step interaction rules.",
+      "fail_to_pass_count": "pending",
+      "pass_to_pass_count": "pending",
+      "nop_reward": null,
+      "oracle_reward": null,
+      "status": "pending",
+      "nop_log": "evidence/logs/README.md",
+      "oracle_log": "evidence/logs/README.md",
+      "expected_nop_log": "evidence/logs/task-05-nop.log",
+      "expected_oracle_log": "evidence/logs/task-05-oracle.log",
+      "instruction_md": "# PLACEHOLDER — Task 05 Instruction\n\n## Goal\nImplement [PLACEHOLDER feature summary for Variant 5] in `[REPO NAME]`.\n\n## Requirements\n1. [PLACEHOLDER composable API requirement].\n2. [PLACEHOLDER composition / precedence semantics].\n\n## Acceptance Criteria\n- `tests/fail_to_pass.json` passes completely.\n- `tests/pass_to_pass.json` passes completely.\n",
+      "file_tree": [
+        "task-05/",
+        "├── instruction.md",
+        "├── task.toml",
+        "├── environment/",
+        "│   └── Dockerfile",
+        "├── solution/",
+        "│   └── solve.sh",
+        "└── tests/",
+        "    ├── fail_to_pass.json",
+        "    ├── pass_to_pass.json",
+        "    └── test.sh"
+      ],
+      "task_toml": "version = \"0.25\"\n\n[metadata]\ntask_id = \"task-05\"\ntitle = \"PLACEHOLDER — Variant 5\"\nrepo = \"PLACEHOLDER — [REPO NAME]\"\nbase_commit = \"PLACEHOLDER_40_CHAR_HASH\"\nlicense = \"PLACEHOLDER — Match chosen repository license (e.g., BSD-3-Clause / MIT)\"\ncategory = \"feature-development\"\n\n[verifier]\ntimeout_sec = 300\n\n[agent]\ntimeout_sec = 600\n"
+    }
+  ]
+}
+  </script>
+  <script src="app.js" defer></script>
+</body>
+</html>
