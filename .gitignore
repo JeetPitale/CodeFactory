@@ -11,3 +11,6 @@ tasks/
 .vscode/
 node_modules/
 *.tmp
+
+# Local-only submission deck
+Track1_Solution_Deck.pdf
